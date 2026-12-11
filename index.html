@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UN</title>
+<style>
+@font-face{font-family:'GmarketSans';font-weight:300;font-display:swap;src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansLight.woff') format('woff')}
+@font-face{font-family:'GmarketSans';font-weight:500;font-display:swap;src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansMedium.woff') format('woff')}
+@font-face{font-family:'GmarketSans';font-weight:700;font-display:swap;src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansBold.woff') format('woff')}
+
+:root{
+  --accent:#222; --accent-soft:#efefef; --ink:#222; --mute:#8a8a8a;
+  --line:#dcdcdc; --bg:#e9e9e9; --paper:#fff;
+  --font:'GmarketSans','Apple SD Gothic Neo','Malgun Gothic','Hiragino Sans','Yu Gothic',sans-serif;
+  /* 배경 사진 변경: 아래 파일명을 원하는 이미지 파일명으로 바꾸세요. 이미지 파일은 HTML과 같은 폴더에 두면 됩니다. */
+  --banner-image: url("./Background image.png");
+}
+*{box-sizing:border-box}
+body{margin:0;padding:clamp(0px,4vw,48px) clamp(0px,3vw,32px);background:var(--bg);color:var(--ink);font-family:var(--font);font-weight:300}
+button{font-family:inherit}
+
+/* ---------- 가운데 큰 박스 ---------- */
+.frame{max-width:1360px;margin:0 auto;background:var(--paper);border:1px solid #cfcfcf;border-radius:18px;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.08)}
+
+/* ---------- 배너 + 프로필 헤더 ---------- */
+.banner{
+  position:relative;height:clamp(110px,13vw,190px);
+  background:
+    var(--banner-image) center/cover no-repeat,
+    linear-gradient(180deg,#d6d6d6 0%,#9a9a9a 55%,#5a5a5a 100%);
+}
+.bubble{
+  position:absolute;left:clamp(150px,20vw,230px);bottom:18px;max-width:calc(100% - 190px);
+  padding:9px 14px;border-radius:6px;background:rgba(255,255,255,.92);
+  font-size:12px;line-height:1.5;color:#333;
+}
+.lang{position:absolute;top:14px;right:16px;display:flex;gap:4px;padding:3px;border-radius:999px;background:rgba(255,255,255,.85)}
+.lang button{border:0;background:none;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:500;color:#58606b;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--accent);color:#fff}
+
+.head{
+  position:relative;background:#fff;box-shadow:0 6px 18px rgba(30,60,90,.08);
+  padding:0 clamp(20px,6vw,72px);height:92px;
+}
+.avatar{
+  position:absolute;left:clamp(20px,6vw,72px);top:-62px;width:132px;height:132px;border-radius:50%;
+  border:4px solid var(--accent);background:#e6e6e6;overflow:hidden;
+  display:grid;place-items:center;font-size:34px;font-weight:700;color:var(--accent);
+}
+.avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.who{position:absolute;left:calc(clamp(20px,6vw,72px) + 156px);top:14px}
+.who h1{margin:0;font-size:18px;font-weight:700}
+.who span{font-size:11px;color:var(--mute)}
+.side-note{position:absolute;right:clamp(20px,6vw,72px);top:16px;text-align:right;font-size:10px;line-height:1.6;color:var(--mute)}
+
+/* ---------- 본문 2단 ---------- */
+.body{
+  display:grid;grid-template-columns:minmax(0,1fr) 1px minmax(0,1fr);gap:0 clamp(24px,4vw,56px);
+  padding:36px clamp(20px,6vw,72px) 44px;
+}
+.divider{background:var(--line)}
+h2{margin:0 0 26px;font-size:15px;font-weight:700}
+
+.row{display:flex;gap:18px;align-items:flex-start;margin-bottom:24px}
+.row > b{flex:0 0 90px;padding-top:5px;font-size:12px;font-weight:700;line-height:1.8}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{
+  border:0;border-radius:999px;padding:6px 13px;background:none;
+  font-size:12px;font-weight:500;color:#555;
+}
+.chips{align-items:flex-start}
+button.chip{display:inline-flex;flex-direction:column;align-items:flex-start;padding:7px 14px;border:1px solid #cfcfcf;background:#fff;color:var(--ink);cursor:pointer;text-align:left;transition:none}
+button.chip:hover{border-color:#888}
+button.chip[aria-expanded="true"]{background:#111;border-color:#111;color:#fff;border-radius:16px}
+.more{display:grid;grid-template-rows:0fr;width:0;transition:none}
+.chip[aria-expanded="true"] .more{grid-template-rows:1fr;width:min(280px,70vw)}
+.in{min-height:0;overflow:hidden}
+.txt{display:block;width:min(280px,70vw);padding-top:8px;font-weight:300;line-height:1.75;white-space:pre-line}
+@media (prefers-reduced-motion:reduce){.more,button.chip{transition:none}}
+.text{flex:1;min-width:0;margin:0;padding-top:5px;font-size:13px;line-height:1.8;white-space:pre-line}
+.intro-text{padding:6px 13px 0;font-size:12px;font-weight:500;line-height:1.8}
+
+.links{list-style:none;margin:0;padding:0}
+.links li{display:flex;gap:18px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--line);font-size:13px;line-height:1.8}
+.links li:first-child{padding-top:0}
+.links b{flex:0 0 90px;font-size:12px;line-height:1.8}
+.links a{color:var(--ink);text-decoration:underline;text-underline-offset:3px;word-break:break-all}
+.links a:hover{color:#777}
+
+.faq{margin-top:34px}
+.faq h2{margin-bottom:16px}
+.faq-item{padding:12px 0;border-bottom:1px solid var(--line)}
+.faq-item:first-of-type{border-top:1px solid var(--line)}
+.faq-item summary{position:relative;padding-right:24px;font-size:13px;font-weight:500;line-height:1.7;cursor:pointer;list-style:none}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::after{content:"+";position:absolute;right:2px;top:0;font-size:17px;color:var(--mute)}
+.faq-item[open] summary::after{content:"−"}
+.faq-item p{margin:10px 0 2px;color:#555;font-size:12px;line-height:1.8;white-space:pre-line}
+
+footer{padding:24px;text-align:center;font-size:11px;color:var(--mute);border-top:1px solid var(--line)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+@media(max-width:760px){
+  .body{grid-template-columns:1fr;gap:36px 0}
+  .divider{height:1px}
+  .head{height:128px}
+  .who{top:76px;left:clamp(20px,6vw,72px)}
+  .side-note{display:none}
+  .bubble{left:164px;bottom:12px;max-width:calc(100% - 180px);font-size:10px;line-height:1.4;padding:7px 9px}
+  .row{flex-direction:column;gap:6px}
+  .row > b{flex-basis:auto;padding-top:0}
+  .links li{gap:12px}
+  .links b{flex-basis:90px}
+  .lang{right:10px;gap:1px;padding:2px}
+  .lang button{padding:5px 7px;font-size:10px}
+}
+</style>
+</head>
+<body>
+
+<div class="frame">
+<header>
+  <div class="banner">
+<div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="ko">한국어</button>
+      <button type="button" data-lang="ja">日本語</button>
+      <button type="button" data-lang="en">English</button>
+    </div>
+    <div class="bubble" data-k="bubble"></div>
+  </div>
+  <div class="head">
+    <div class="avatar">
+      UN
+      <!-- 프로필 사진: profile.jpg 파일을 HTML과 같은 폴더에 넣으세요. -->
+      <img src="E:\새 폴더 (6)\profile.jpg" alt="UN 프로필 사진" onerror="this.remove()">
+    </div>
+    <div class="who"><h1>UN</h1><span>@UunNe3</span></div>
+    <div class="side-note">CREPE @unyou66<br>DESIGN @UunNe3</div>
+  </div>
+</header>
+
+<main class="body">
+  <!-- 왼쪽: 프로필 -->
+  <section>
+    <h2 data-k="h_profile"></h2>
+
+    <div class="row"><b data-k="l_intro"></b><p class="text intro-text" id="shared-intro"></p></div>
+
+    <div class="row"><b data-k="l_type"></b>
+      <div class="chips">
+        <span class="chip" data-k="c_game"></span>
+        <span class="chip" data-k="c_chat"></span>
+        <span class="chip" data-k="c_nonGame"></span>
+        <span class="chip" data-k="c_nosub"></span>
+      </div>
+    </div>
+
+    <div class="row"><b data-k="l_interest"></b>
+      <div>
+        <div class="chips" id="interests">
+          <button type="button" class="chip" aria-expanded="false"><span data-k="t_apex"></span><span class="more"><span class="in"><span class="txt" data-k="d_apex"></span></span></span></button>
+          <button type="button" class="chip" aria-expanded="false"><span data-k="t_e36"></span><span class="more"><span class="in"><span class="txt" data-k="d_e36"></span></span></span></button>
+          <button type="button" class="chip" aria-expanded="false"><span data-k="t_etc"></span><span class="more"><span class="in"><span class="txt" data-k="d_etc"></span></span></span></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="row"><b data-k="l_contact"></b><p class="text intro-text" data-k="contact"></p></div>
+  </section>
+
+  <div class="divider" aria-hidden="true"></div>
+
+  <!-- 오른쪽: 링크 -->
+  <section>
+    <h2 data-k="h_links"></h2>
+    <ul class="links">
+      <li><b>X</b><a href="https://x.com/UunNe3" target="_blank" rel="noopener noreferrer">x.com/UunNe3</a></li>
+      <li><b>sub</b><a href="https://x.com/yUNalle3" target="_blank" rel="noopener noreferrer">x.com/yUNalle3</a></li>
+      <li><b>Discord</b><a href="https://discord.com/users/1286214663432044557" target="_blank" rel="noopener noreferrer">yuyeonnya</a></li>
+    </ul>
+
+    <div class="faq">
+      <h2 data-k="h_faq">FAQ</h2>
+      <details class="faq-item">
+        <summary data-k="faq_q_art_use">그림 사용 범위</summary>
+        <p data-k="faq_a_art_use"></p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer>© UN</footer>
+</div>
+
+<script>
+const T = {
+ko:{bubble:"FA 그리는 것과 경기 보는 것을 좋아합니다",h_profile:"프로필",h_links:"링크",h_faq:"FAQ",
+ faq_q_art_use:"그림 사용 범위",faq_a_art_use:"출처를 표기 후, 타 SNS로의 재업로드/프로필 사용 가능. 굿즈 제작을 원하시면 먼저 저에게 연락 주세요🙇💗",
+ l_intro:"소개",l_type:"계정 성향",l_interest:"관심사",l_contact:"연락",
+ intro:"고등학생 여성",
+ c_game:"편하게 쓰는 계정, 잡담 많음\n게임 외적 얘기 많이 합니다",
+ t_apex:"#Apex",t_e36:"#ALGS",t_etc:"Etc...",
+ d_apex:"S25 유입 뉴비 // 키마 즐겜 유저\n주로 솔랭, 가끔 일겜/와카\n액슬, 스패로우 플레이어 // EA 플레이어 ID yuyu211YY",
+ d_e36:"E36 중심 APAC-N 경기 즐겨봄 // No.1-obly\n팬아트 자주 그리고 많이 응원합니다\n클립, 번역 트윗도 다수 // 경기 중계 트윗 많음",
+ d_etc:"기타 에이펙스 프로판 관련 잡담\nRas 위주 구CR KR 로스터\n디코, 에펙 친추 트친한정 상시 Ok",
+ contact:"Discord yuyeonnya\nhayeonyu28@gmail.com\n(X DM 확인 늦음)"},
+
+ja:{bubble:"FAを描くことと試合を見ることが好きです",h_profile:"プロフィール",h_links:"リンク",h_faq:"FAQ",
+ faq_q_art_use:"イラストの使用範囲",faq_a_art_use:"出典を明記していただければ、他のSNSへの再アップロードやプロフィールでの使用など、すべて可能です。 グッズ制作の場合は、まず私にご連絡ください🙇‍♂️💗",
+ l_intro:"紹介",l_type:"アカウント傾向",l_interest:"関心事",l_contact:"連絡",
+ intro:"高校生 女性 ",
+ c_game:"雑多垢、雑談多め\nゲーム外の話も多めです！",
+ t_apex:"#Apex",t_e36:"#ALGS",t_etc:"その他...",
+ d_apex:"S25から始めた新規 // キーマウ・エンジョイ勢\n主にソロランク、たまにカジュアル/ワイルドカード\nAxle、Sparrow使い // EA プレイヤー ID yuyu211YY",
+ d_e36:"E36中心のAPAC-Nの試合を楽しんだ // No.1-obly\nファンアートをよく描いてたくさん応援しています\n切り抜きや翻訳ツイも多め // 試合の実況ツイートが多めです",
+ d_etc:"その他、Apexプロシーン関連の雑談\nRas中心 旧CR KRロスター\nDiscord・Apexのフレ申請はX相互の方ならいつでもOk",
+ contact:"Discord yuyeonnya\nhayeonyu28@gmail.com\n(X DM 確認が遅い)"},
+
+en:{bubble:"like drawing FA and watching games",h_profile:"Profile",h_links:"Links",h_faq:"FAQ",
+ faq_q_art_use:"Artwork usage",faq_a_art_use:"As long as you credit the source, you are free to re-upload to other social media or use it in your profile. If you're interested in merchandise, please contact me first🙇💗",
+ l_intro:"Intro",l_type:"Account style",l_interest:"Interests",l_contact:"Contact",
+ intro:"High school student, Female",
+ c_game:"I use this account casually;\nI chat a lot and talk about things outside of games",
+ t_apex:"#Apex",t_e36:"#ALGS",t_etc:"Etc...",
+ d_apex:"Noob since S25 // Keyboard & mouse, casual player\nMostly solo rank, sometimes casual/wildcard\nAxle and Sparrow player // EA Player ID yuyu211YY",
+ d_e36:"Main-E36, Enjoyed watching the APAC-N match\nNo.1-obly\nI draw fan art often and cheer them on a lot\nLots of clips and translated tweets // Many match live-tweets",
+ d_etc:"Other Apex pro-scene chatter\nMainly Ras, former CR KR roster\nDiscord / Apex friend requests always OK for X mutuals",
+ contact:"Discord yuyeonnya\nhayeonyu28@gmail.com\n(slow to check X DMs)"}
+};
+
+const chips = document.querySelectorAll("#interests .chip");
+let lang = "ko";
+try { lang = localStorage.getItem("lang") || "ko"; } catch (e) {}
+if (!T[lang]) lang = "ko";
+
+function setLang(l){
+  lang = l;
+  document.documentElement.lang = l;
+  document.querySelectorAll("[data-k]").forEach(el => { el.textContent = T[l][el.dataset.k]; });
+  document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === l)));
+  document.getElementById("shared-intro").textContent = T[l].intro;
+  try { localStorage.setItem("lang", l); } catch (e) {}
+}
+
+document.querySelector(".lang").addEventListener("click", e => {
+  const b = e.target.closest("button[data-lang]");
+  if (b) setLang(b.dataset.lang);
+});
+
+document.getElementById("interests").addEventListener("click", e => {
+  const c = e.target.closest(".chip");
+  if (!c) return;
+  const wasOpen = c.getAttribute("aria-expanded") === "true";
+  chips.forEach(x => x.setAttribute("aria-expanded", "false"));
+  c.setAttribute("aria-expanded", String(!wasOpen));
+});
+
+setLang(lang);
+</script>
+</body>
+</html>
